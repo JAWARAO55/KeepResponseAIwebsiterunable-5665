@@ -249,9 +249,7 @@ export default function Index() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur-md border-b border-white/5">
         <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-emerald flex items-center justify-center animate-glow-pulse">
-              <Zap className="w-4 h-4 text-white" />
-            </div>
+            <img src="/images/logo.png" alt="ResponseFlow AI" className="h-9 w-auto rounded-lg" />
             <span className="font-display font-bold text-white text-lg">
               ResponseFlow<span className="text-emerald"> AI</span>
             </span>
@@ -625,9 +623,7 @@ export default function Index() {
           <div className="grid md:grid-cols-3 gap-12 mb-12">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 rounded-lg bg-emerald flex items-center justify-center">
-                  <Zap className="w-4 h-4 text-white" />
-                </div>
+                <img src="/images/logo.png" alt="ResponseFlow AI" className="h-9 w-auto rounded-lg" />
                 <span className="font-display font-bold text-white text-lg">ResponseFlow<span className="text-emerald"> AI</span></span>
               </div>
               <p className="text-slate-light text-sm leading-relaxed">{t.footerDesc}</p>
