@@ -139,7 +139,7 @@ const translations = {
     ctaSub: "See exactly how this works for your business in just 10 minutes.",
 
     // Footer
-    footerDesc: "AI booking systems for home service businesses. Never miss another emergency call.",
+    footerDesc: "AI booking systems for home service businesses by KeepResponse AI. Never miss another emergency call.",
     footerQuickLinks: "Quick Links",
     footerContact: "Contact",
     footerRights: "All rights reserved.",
@@ -283,7 +283,7 @@ const translations = {
     ctaSub: "Voyez exactement comment ça fonctionne pour votre entreprise en seulement 10 minutes.",
 
     // Footer
-    footerDesc: "Systèmes de réservation IA pour les entreprises de services à domicile. Ne manquez plus jamais un appel d'urgence.",
+    footerDesc: "Systèmes de réservation IA pour les entreprises de services à domicile par KeepResponse AI. Ne manquez plus jamais un appel d'urgence.",
     footerQuickLinks: "Liens rapides",
     footerContact: "Contact",
     footerRights: "Tous droits réservés.",

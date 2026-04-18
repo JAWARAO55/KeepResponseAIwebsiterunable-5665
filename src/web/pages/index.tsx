@@ -185,7 +185,7 @@ function CTAButton({ children, variant = "primary", className = "" }: {
     secondary:      "border-2 border-[#E2E8F0] text-navy px-8 py-4 text-base hover:border-emerald hover:text-emerald hover:scale-[1.02]",
     "secondary-dark":"border-2 border-white/20 text-white px-8 py-4 text-base hover:border-emerald hover:text-emerald hover:scale-[1.02]",
   };
-  return <a href="#demo" className={`${base} ${variants[variant]} ${className}`}>{children}</a>;
+  return <a href="https://calendar.app.google/VZmfw2SnfevnbMMw6" target="_blank" rel="noopener noreferrer" className={`${base} ${variants[variant]} ${className}`}>{children}</a>;
 }
 
 /* ─── Solution card ────────────────────────────────────────── */
@@ -251,7 +251,7 @@ export default function Index() {
           <div className="flex items-center gap-2">
             <img src="/images/logo.png" alt="ResponseFlow AI" className="h-9 w-auto rounded-lg" />
             <span className="font-display font-bold text-white text-lg">
-              ResponseFlow<span className="text-emerald"> AI</span>
+              KeepResponse<span className="text-emerald"> AI</span>
             </span>
           </div>
           <div className="hidden md:flex items-center gap-8">
@@ -263,7 +263,7 @@ export default function Index() {
           </div>
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
-            <a href="#demo" className="bg-emerald text-white text-sm font-display font-semibold px-5 py-2.5 rounded-lg hover:bg-emerald-hover transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-emerald/30">
+            <a href="https://calendar.app.google/VZmfw2SnfevnbMMw6" target="_blank" rel="noopener noreferrer" className="bg-emerald text-white text-sm font-display font-semibold px-5 py-2.5 rounded-lg hover:bg-emerald-hover transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-emerald/30">
               {t.navBookDemo}
             </a>
           </div>
@@ -640,11 +640,11 @@ export default function Index() {
             </div>
             <div>
               <h4 className="font-display font-bold text-white text-sm mb-4">{t.footerContact}</h4>
-              <a href="mailto:hello@responseflow.ai" className="text-sm text-slate-light hover:text-emerald transition-colors">hello@responseflow.ai</a>
+              <a href="mailto:hello@keepresponse.ai" className="text-sm text-slate-light hover:text-emerald transition-colors">hello@keepresponse.ai</a>
             </div>
           </div>
           <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-xs text-slate-light">© {new Date().getFullYear()} ResponseFlow AI. {t.footerRights}</p>
+            <p className="text-xs text-slate-light">© {new Date().getFullYear()} KeepResponse AI. {t.footerRights}</p>
             <div className="flex gap-6">
               <a href="#" className="text-xs text-slate-light hover:text-emerald transition-colors">{t.footerPrivacy}</a>
               <a href="#" className="text-xs text-slate-light hover:text-emerald transition-colors">{t.footerTerms}</a>
