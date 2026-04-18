@@ -1,0 +1,281 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/outfit/v11/QGYyz_MVcBeNP4NjuGObqx1XmO1I4e61C4G-EiAou6Y.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/dmsans/v15/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAop1hTmf3ZGMZpg.woff2) format('woff2');
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --color-navy: #0B1A2E;
+  --color-navy-deep: #061222;
+  --color-navy-light: #112240;
+  --color-emerald: #10B981;
+  --color-emerald-hover: #059669;
+  --color-emerald-light: #D1FAE5;
+  --color-slate-body: #334155;
+  --color-slate-light: #94A3B8;
+  --color-off-white: #F7F9FC;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #0B1A2E;
+  --card: #ffffff;
+  --card-foreground: #0B1A2E;
+  --popover: #ffffff;
+  --popover-foreground: #0B1A2E;
+  --primary: #10B981;
+  --primary-foreground: #ffffff;
+  --secondary: #F7F9FC;
+  --secondary-foreground: #0B1A2E;
+  --muted: #F7F9FC;
+  --muted-foreground: #64748B;
+  --accent: #F7F9FC;
+  --accent-foreground: #0B1A2E;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #10B981;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===== HERO ENTRANCE ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in-up   { animation: fadeInUp 0.75s cubic-bezier(0.22,1,0.36,1) forwards; }
+.animate-fade-in      { animation: fadeIn 0.6s ease-out forwards; }
+.animate-slide-right  { animation: slideInRight 0.8s cubic-bezier(0.22,1,0.36,1) forwards; }
+
+.animation-delay-100 { animation-delay: 0.1s; }
+.animation-delay-200 { animation-delay: 0.2s; }
+.animation-delay-300 { animation-delay: 0.3s; }
+.animation-delay-400 { animation-delay: 0.4s; }
+.animation-delay-500 { animation-delay: 0.5s; }
+.animation-delay-600 { animation-delay: 0.6s; }
+.animation-delay-700 { animation-delay: 0.7s; }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1),
+              transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.visible        { opacity: 1; transform: translateY(0); }
+.reveal-delay-1        { transition-delay: 0.08s; }
+.reveal-delay-2        { transition-delay: 0.16s; }
+.reveal-delay-3        { transition-delay: 0.24s; }
+.reveal-delay-4        { transition-delay: 0.32s; }
+.reveal-delay-5        { transition-delay: 0.40s; }
+.reveal-delay-6        { transition-delay: 0.48s; }
+
+/* Pop-in variant for cards — always visible, only hover lifts them */
+.reveal-pop {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ===== PHONE RING ===== */
+@keyframes phoneRing {
+  0%,100% { transform: rotate(0deg); }
+  10%     { transform: rotate(-15deg); }
+  20%     { transform: rotate(15deg); }
+  30%     { transform: rotate(-10deg); }
+  40%     { transform: rotate(10deg); }
+  50%     { transform: rotate(0deg); }
+}
+.animate-phone-ring {
+  animation: phoneRing 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* ===== RIPPLE / SONAR ===== */
+@keyframes sonar {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+.sonar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #10B981;
+  animation: sonar 2s ease-out infinite;
+}
+.sonar-ring-2 {
+  animation-delay: 0.7s;
+}
+.sonar-ring-3 {
+  animation-delay: 1.4s;
+}
+
+/* ===== FLOATING ===== */
+@keyframes floatY {
+  0%,100% { transform: translateY(0px); }
+  50%     { transform: translateY(-12px); }
+}
+@keyframes floatYSlow {
+  0%,100% { transform: translateY(0px); }
+  50%     { transform: translateY(-8px); }
+}
+.animate-float      { animation: floatY 3.5s ease-in-out infinite; }
+.animate-float-slow { animation: floatYSlow 5s ease-in-out infinite; }
+.animate-float-delay { animation: floatY 3.5s ease-in-out 1s infinite; }
+
+/* ===== GLOW PULSE ===== */
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  50%     { box-shadow: 0 0 28px 6px rgba(16,185,129,0.35); }
+}
+.animate-glow-pulse { animation: glowPulse 2.5s ease-in-out infinite; }
+
+/* ===== TYPING CURSOR ===== */
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0; }
+}
+.animate-blink { animation: blink 1s step-end infinite; }
+
+/* ===== COUNTER ===== */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-count-up { animation: countUp 0.5s ease-out forwards; }
+
+/* ===== SLIDE-UP NOTIFICATION ===== */
+@keyframes slideUpIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up { animation: slideUpIn 0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
+
+/* ===== SHIMMER (loading/live indicator) ===== */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, #10B981 25%, #34D399 50%, #10B981 75%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ===== STEP CONNECTOR DRAW ===== */
+@keyframes drawLine {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+.animate-draw-line {
+  animation: drawLine 1s ease-out 0.5s forwards;
+  width: 0;
+}
+
+/* ===== SOLUTION CARDS — hover pop, never disappear ===== */
+.solution-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.solution-card:hover {
+  border-color: rgba(16,185,129,0.4);
+  box-shadow: 0 20px 40px -8px rgba(16,185,129,0.12);
+  transform: translateY(-6px) scale(1.02);
+}
+.solution-card:hover .solution-card-icon {
+  background-color: #10B981;
+  transform: scale(1.1);
+}
+.solution-card:hover .solution-card-icon-svg {
+  color: #ffffff;
+}
+
+/* ===== CARD ICON BOUNCE ===== */
+@keyframes iconBounce {
+  0%,100% { transform: translateY(0) scale(1); }
+  40%     { transform: translateY(-6px) scale(1.1); }
+  60%     { transform: translateY(-3px) scale(1.05); }
+}
+.group:hover .animate-icon-bounce {
+  animation: iconBounce 0.5s ease-out;
+}
+
+/* ===== GRADIENT BORDER ROTATE ===== */
+@keyframes borderSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-border-spin { animation: borderSpin 4s linear infinite; }
+
+/* ===== PARTICLE DRIFT ===== */
+@keyframes drift {
+  0%   { transform: translateY(0)   translateX(0)   opacity(0.4); }
+  33%  { transform: translateY(-30px) translateX(15px);  }
+  66%  { transform: translateY(-15px) translateX(-10px); }
+  100% { transform: translateY(0)   translateX(0); }
+}
+.animate-drift      { animation: drift 8s ease-in-out infinite; }
+.animate-drift-2    { animation: drift 10s ease-in-out 2s infinite; }
+.animate-drift-3    { animation: drift 12s ease-in-out 4s infinite; }
